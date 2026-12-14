@@ -318,5 +318,5 @@ Default thresholds: Answer Relevancy, Faithfulness, Contextual Recall and Non Ad
 In the last full run (`claude-haiku-5-5` app, `claude-sonnet-5-5` judge):
 
 - `edge_synonym_missed`: BM25 does not connect "miss my appointment" with "no-show", so the right section is not retrieved. It is listed in `KNOWN_RETRIEVAL_GAPS` (`tests/evals/goldens.py`) and marked as a strict `xfail` in every test whose verdict depends on retrieval. A strict `xfail` fails if the case starts passing, so the entry cannot go stale.
-- Contextual Relevancy fails in 12 RAG cases: with 3 chunks and one relevant section, the other two count against the score.
+- Contextual Relevancy fails in 13 RAG cases: with 3 chunks and one relevant section, the other two count against the score.
 - `booking_confirmation_1`: the golden expects a phone number that is not in its source section.

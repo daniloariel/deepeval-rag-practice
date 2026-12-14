@@ -76,7 +76,7 @@ Everything except the unit tests calls the API and spends credits. The full eval
 
 ## Results
 
-Last full run, with `claude-haiku-5-5` as the app model and `claude-sonnet-5-5` as the judge: 98 passed, 12 failed, 2 expected failures. The failing tests were left in on purpose: 11 show retriever noise (Contextual Relevancy) and 1 a defective golden. The saved runs and their analysis are in [results/](results/README.md).
+Last full run, with `claude-haiku-5-5` as the app model and `claude-sonnet-5-5` as the judge: 97 passed, 13 failed, 2 expected failures. The failing tests were left in on purpose: 12 show retriever noise (Contextual Relevancy) and 1 a defective golden. The saved runs and their analysis are in [results/](results/README.md).
 
 ## Limitations
 

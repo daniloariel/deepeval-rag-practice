@@ -12,5 +12,5 @@ COPY . .
 ENV DEEPEVAL_TELEMETRY_OPT_OUT=YES
 
 # Default: the unit tests, which need no model. See the README for running
-# the evals against Ollama on the host or against the API.
+# the evals, which call the Anthropic API.
 CMD ["uv", "run", "pytest"]

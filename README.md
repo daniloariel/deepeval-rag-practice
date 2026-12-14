@@ -2,7 +2,7 @@
 
 A small project for learning how to test an LLM application with [DeepEval](https://deepeval.com) and PyTest.
 
-The application under test is a minimal RAG assistant that answers administrative questions for a fictional medical center (booking, cancelling and rescheduling appointments, insurance plans, opening hours, requirements, fees). By default everything runs locally with [Ollama](https://ollama.com), with no API key; the Anthropic API can replace the app model, the judge, or both (CI uses it).
+The application under test is a minimal RAG assistant that answers administrative questions for a fictional medical center (booking, cancelling and rescheduling appointments, insurance plans, opening hours, requirements, fees). Both the app and the judge use Claude models through the Anthropic API. The provider is a setting (`LLM_PROVIDER`, `JUDGE_PROVIDER`), so another one can be added.
 
 What the project shows:
 
@@ -17,7 +17,7 @@ What the project shows:
 
 ```
 question ──> BM25 retriever ──> top 3 chunks ──> LLM ──> {"status": ..., "answer": ...}
-          (knowledge_base/*.md)                  (Ollama or Anthropic)
+          (knowledge_base/*.md)                  (Claude)
 ```
 
 The model replies with a JSON object (structured output). `status` says what the assistant did: `answered`, `not_found`, `declined` or `needs_clarification`. A fixed set of values can be checked with a plain assert, without asking a judge.
@@ -42,21 +42,19 @@ The app follows the SOLID principles; each one is visible in a specific place.
 | Open/closed | A new LLM provider is one class plus one entry in `LLM_FACTORIES`; nothing else changes. Tracing is added to the evals by wrapping components (`tests/evals/tracing.py`), without editing the app |
 | Liskov substitution | Any `Retriever` or `LLMClient` can replace another: BM25, a fake in the unit tests, or a traced wrapper in the evals |
 | Interface segregation | Each interface is as small as its user needs: the assistant depends on `TextGenerator` (`generate()` only); `LLMClient` adds `model` and `close()` for whoever creates the client |
-| Dependency inversion | `Assistant` depends on `rag_app/interfaces.py`, never on BM25 or Ollama. Objects are composed in `factory.py` and in PyTest fixtures |
+| Dependency inversion | `Assistant` depends on `rag_app/interfaces.py`, never on BM25 or the Anthropic SDK. Objects are composed in `factory.py` and in PyTest fixtures |
 
 Other choices: no singletons (fixture scopes decide object lifetimes), configuration only through environment variables, the system prompt in its own versioned file, and the app does not import DeepEval (it is a development dependency).
 
 ## Quick start
 
-Requires Python 3.11+, [uv](https://docs.astral.sh/uv/) and Ollama.
+Requires Python 3.11+, [uv](https://docs.astral.sh/uv/) and an Anthropic API key.
 
 ```bash
-brew install ollama && brew services start ollama
-ollama pull llama3.2:3b      # 2.0 GB, generates the assistant's answers
-ollama pull qwen2.5:7b       # 4.7 GB, the judge
 uv sync
+echo 'ANTHROPIC_API_KEY=your-key' > .env.local   # ignored by git
 
-uv run python -m rag_app "How many times can I reschedule an appointment?" --show-context
+uv run --env-file .env.local python -m rag_app "How many times can I reschedule an appointment?" --show-context
 ```
 
 Run the tests, cheapest first:
@@ -67,7 +65,7 @@ uv run deepeval test run tests/evals -m deterministic      # plain asserts on re
 uv run deepeval test run tests/evals --identifier "full-run"   # everything, with the judge
 ```
 
-The full evaluation calls the local model and the judge for every case: it takes minutes and keeps the machine busy. With `LLM_PROVIDER=anthropic JUDGE_PROVIDER=anthropic` both run on the API instead.
+Everything except the unit tests calls the API and spends credits. The full evaluation calls the app model and the judge for every case, so it takes minutes.
 
 | Suite | Marker | What it checks |
 |---|---|---|
@@ -83,7 +81,7 @@ Last full run, with `claude-haiku-5-5` as the app model and `claude-sonnet-5-5` 
 ## Limitations
 
 - BM25 matches words, not meaning: "miss my appointment" does not find the "no-show" section. Embeddings would fix it.
-- LLM-judged scores are not fully repeatable, even at temperature 0.
+- LLM-judged scores are not fully repeatable, so they move a little between runs.
 - The judge is an LLM and can be wrong. `tools/validate_judge.py` measures how often it agrees with a human.
 - The datasets are enough to learn the workflow, not to measure quality with confidence.
 - The evaluation workflow has not run on GitHub yet.

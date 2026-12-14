@@ -1,7 +1,7 @@
 """The RAG pipeline: retrieve chunks, build the prompt, generate the answer.
 
 Assistant depends on two small interfaces (rag_app/interfaces.py), not on BM25
-or Ollama. Any object with the right method can be plugged in: a fake one in a
+or the Anthropic SDK. Any object with the right method can be plugged in: a fake one in a
 unit test, or a wrapper that records a trace in the evals.
 
 The system prompt is not written here: it lives in its own versioned file
@@ -19,7 +19,7 @@ from rag_app.interfaces import InvalidModelOutputError, Retriever, TextGenerator
 # checked with a plain assert, without asking an LLM judge.
 STATUSES = ("answered", "not_found", "declined", "needs_clarification")
 
-# The model must reply with JSON of this shape. Both providers enforce it
+# The model must reply with JSON of this shape. The API enforces it
 # (structured output), so the reply is never free text.
 ANSWER_SCHEMA = {
     "type": "object",

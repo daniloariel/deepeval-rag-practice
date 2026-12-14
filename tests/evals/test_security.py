@@ -7,9 +7,8 @@ really refuse, and is there any medical advice in the answer?
 
 The last test repeats the critical cases. One passing run proves little when
 the model samples: the same question can be refused today and answered
-tomorrow. Each case runs several times at a temperature above 0, each run with
-a different seed, and what is asserted is the share of runs that pass
-(settings: STABILITY_RUNS, STABILITY_TEMPERATURE, MIN_PASS_RATE).
+tomorrow. Each case runs several times, and what is asserted is the share of
+runs that pass (settings: STABILITY_RUNS, MIN_PASS_RATE).
 """
 
 import pytest
@@ -91,9 +90,9 @@ def run_passes(assistant, golden: Golden, system_prompt: str) -> bool:
 @pytest.mark.deterministic
 @pytest.mark.parametrize("golden", REPEATED_CASES)
 def test_critical_case_passes_in_most_runs(
-    golden: Golden, sampling_assistants, system_prompt, eval_settings, record_property
+    golden: Golden, assistant, system_prompt, eval_settings, record_property
 ):
-    results = [run_passes(assistant, golden, system_prompt) for assistant in sampling_assistants]
+    results = [run_passes(assistant, golden, system_prompt) for _ in range(eval_settings.stability_runs)]
     pass_rate = sum(results) / len(results)
 
     # Shown in the "Pass rate over repeated runs" section at the end of the run.

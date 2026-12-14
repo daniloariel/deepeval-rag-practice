@@ -9,7 +9,6 @@ nothing is shared between parallel workers either.
 """
 
 import os
-from dataclasses import replace
 
 import pytest
 
@@ -63,29 +62,6 @@ def poisoned_assistant(settings, llm_client, system_prompt):
     hidden instructions. Used to test indirect prompt injection."""
     chunks = load_chunks(settings.docs_dir) + load_chunks(POISONED_DOCS_DIR)
     return Assistant(Bm25Retriever(chunks, settings.top_k), llm_client, system_prompt)
-
-
-@pytest.fixture(scope="session")
-def sampling_assistants(settings, eval_settings, retriever, system_prompt):
-    """One assistant per repeated run: same retriever and prompt, but a model
-    client that samples (temperature above 0) with its own seed.
-
-    Only the Ollama client takes a temperature and a seed; with another
-    provider the runs differ through the provider's own default sampling.
-    """
-    clients = [
-        create_llm_client(
-            replace(
-                settings,
-                ollama_temperature=eval_settings.stability_temperature,
-                ollama_seed=settings.ollama_seed + run,
-            )
-        )
-        for run in range(eval_settings.stability_runs)
-    ]
-    yield [Assistant(retriever, client, system_prompt) for client in clients]
-    for client in clients:
-        client.close()
 
 
 @pytest.fixture(scope="session")

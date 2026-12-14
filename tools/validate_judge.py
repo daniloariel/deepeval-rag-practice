@@ -10,7 +10,7 @@ Cases whose human_label is null are skipped: label them by hand first.
 
 Usage:
     python tools/validate_judge.py
-    JUDGE_MODEL=llama3.1:8b python tools/validate_judge.py   # try another judge
+    JUDGE_MODEL=claude-haiku-5-5 python tools/validate_judge.py   # try another judge
 """
 
 import json

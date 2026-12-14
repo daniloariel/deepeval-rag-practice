@@ -14,7 +14,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      # In CI both the app and the judge use the Anthropic API: no GPU, no Ollama.
       LLM_PROVIDER: anthropic
       JUDGE_PROVIDER: anthropic
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

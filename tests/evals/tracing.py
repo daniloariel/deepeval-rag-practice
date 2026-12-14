@@ -15,8 +15,8 @@ the retrieval metrics score (see metrics.py). A plain assistant built by
 rag_app.factory has none of this.
 
 Manual @observe is used instead of an integration: DeepEval has no
-integration for BM25 or for the Ollama client, and one instrumentation for
-both providers keeps their traces identical.
+integration for BM25 or for this app's LLM client, and one instrumentation for
+every provider keeps their traces identical.
 """
 
 import hashlib

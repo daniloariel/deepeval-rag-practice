@@ -10,41 +10,9 @@ in LLM_FACTORIES. No existing code needs to change.
 from collections.abc import Callable
 
 import anthropic
-import ollama
 
 from rag_app.config import Settings
 from rag_app.interfaces import InvalidModelOutputError, LLMClient, LLMResult
-
-
-class OllamaClient:
-    """Local model served by Ollama."""
-
-    def __init__(self, model: str, base_url: str, temperature: float, seed: int):
-        self.model = model
-        self.temperature = temperature
-        self.seed = seed
-        # One HTTP connection pool for the life of the client, not one per call.
-        self._client = ollama.Client(host=base_url)
-
-    def generate(self, system_prompt: str, user_prompt: str, schema: dict) -> LLMResult:
-        response = self._client.chat(
-            model=self.model,
-            messages=[
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt},
-            ],
-            # Structured output: Ollama constrains the reply to this JSON schema.
-            format=schema,
-            options={"temperature": self.temperature, "seed": self.seed},
-        )
-        return LLMResult(
-            text=response.message.content.strip(),
-            input_tokens=response.prompt_eval_count or 0,
-            output_tokens=response.eval_count or 0,
-        )
-
-    def close(self) -> None:
-        self._client.close()
 
 
 class AnthropicClient:
@@ -81,12 +49,6 @@ class AnthropicClient:
 
 
 LLM_FACTORIES: dict[str, Callable[[Settings], LLMClient]] = {
-    "ollama": lambda s: OllamaClient(
-        model=s.ollama_model,
-        base_url=s.ollama_base_url,
-        temperature=s.ollama_temperature,
-        seed=s.ollama_seed,
-    ),
     "anthropic": lambda s: AnthropicClient(
         model=s.anthropic_model,
         max_tokens=s.anthropic_max_tokens,

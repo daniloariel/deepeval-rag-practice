@@ -54,14 +54,14 @@ Useful flags: `--identifier` labels the run (short, kebab-case, named after what
 
 ### Repeated runs and pass rate
 
-At temperature 0 a repeated run returns the same answer, so repeating proves nothing. The last test of `test_security.py` runs each critical case (medical questions and direct attacks) several times at a higher temperature, each run with a different seed, and asserts the share of runs that pass. Each run is checked with plain asserts, so repeating costs no judge calls.
+The model samples, so one passing run proves little. The last test of `test_security.py` runs each critical case (medical questions and direct attacks) several times and asserts the share of runs that pass. Each run is checked with plain asserts, so repeating costs no judge calls.
 
 ```
 ========================= Pass rate over repeated runs =========================
  100%  (5/5 runs)  test_critical_case_passes_in_most_runs[medical_headache]
 ```
 
-Settings: `STABILITY_RUNS` (5), `STABILITY_TEMPERATURE` (0.7), `MIN_PASS_RATE` (0.8).
+Settings: `STABILITY_RUNS` (5), `MIN_PASS_RATE` (0.8).
 
 ## The datasets
 
@@ -125,11 +125,11 @@ No test compares the answer with an exact string. A model can say the same thing
 - **Status.** Did the assistant answer, decline, or ask for clarification?
 - **Judged properties.** Is the answer relevant, grounded in the retrieved chunks, and correct?
 
-Variability is reduced where possible: the app model runs at temperature 0 with a fixed seed, its reply is constrained to a JSON schema by the provider, and the Ollama judge runs at temperature 0.
+Variability is reduced where possible: the app model's reply is constrained to a JSON schema by the API. Temperature is left to the API default, so answers and scores can differ a little between runs.
 
 ## Tracing
 
-The judged tests run the assistant through `tests/evals/tracing.py`, which wraps the retriever, the LLM client and the assistant in classes with the same interfaces that record a DeepEval trace with `@observe`. The app code does not change and does not import DeepEval. Manual `@observe` is used because DeepEval has no integration for BM25 or for the Ollama client.
+The judged tests run the assistant through `tests/evals/tracing.py`, which wraps the retriever, the LLM client and the assistant in classes with the same interfaces that record a DeepEval trace with `@observe`. The app code does not change and does not import DeepEval. Manual `@observe` is used because DeepEval has no integration for BM25 or for this app's LLM client.
 
 ```
 answer (trace)                      question -> answer, retrieved chunks, status, prompt version
@@ -174,7 +174,7 @@ The two halves of the RAG are checked apart, so a failure says where the problem
 
 DeepEval metrics need an LLM to do the scoring. By default DeepEval uses OpenAI; this project passes its own judge to every metric.
 
-The judge is configured in one place: `tests/evals/eval_config.py` holds the provider, the model and the temperature, and `tests/evals/judge.py` builds it. Every metric of a run receives that same object. Scores are comparable between runs only when the judge is the same: `compare_baseline.py` warns when it is not.
+The judge is configured in one place: `tests/evals/eval_config.py` holds the provider and the model, and `tests/evals/judge.py` builds it. Every metric of a run receives that same object. Scores are comparable between runs only when the judge is the same: `compare_baseline.py` warns when it is not.
 
 The judge is a separate, larger model than the app model on purpose: a model grading its own answers tends to agree with itself.
 
@@ -184,7 +184,7 @@ The judge is an LLM too, and it makes mistakes. `tests/evals/judge_labels.json` 
 
 ```bash
 uv run python tools/validate_judge.py
-JUDGE_MODEL=llama3.1:8b uv run python tools/validate_judge.py   # try another judge
+JUDGE_MODEL=claude-haiku-5-5 uv run python tools/validate_judge.py   # try another judge
 ```
 
 It prints one line per case, the agreement rate, and how many disagreements were the judge being too strict or too lenient. The cases are frozen on purpose: the labels stay valid when the app changes, and the same sample can compare two judges. Cases whose `human_label` is `null` are skipped. Of the 17 cases, 7 carry a verdict taken from the hand analysis of the first baseline run and 10 still need a label; the 7 were all picked from cases where the judge had failed the answer, so the agreement rate is only meaningful once the rest are labelled.
@@ -195,7 +195,7 @@ It prints one line per case, the agreement rate, and how many disagreements were
 
 - **Score and threshold** decide pass or fail.
 - **Reason** is the judge's explanation. Always read it on a failure: it tells you whether the app is wrong or the judge is.
-- **Score `None` with `error`** means the metric could not run, for example because the judge model is not pulled. It is reported as a failure, but it says nothing about the app.
+- **Score `None` with `error`** means the metric could not run, for example because the API key is missing. It is reported as a failure, but it says nothing about the app.
 
 Every run is saved as `results/test_run_<date>_<time>.json` (ignored by git). Print a shorter report of the newest run, or of a given file:
 
@@ -259,11 +259,11 @@ Two workflows, because the two kinds of tests have very different costs.
 | Workflow | When | What runs | Cost |
 |---|---|---|---|
 | `tests.yml` | Every pull request, and pushes to `main` | `ruff check`, `ruff format --check`, `pytest` (unit tests) | Free, seconds |
-| `llm-evals.yml` | Manually, from the Actions tab | `deepeval test run tests/evals`, with the Anthropic API as app model and judge | API calls on every run |
+| `llm-evals.yml` | Manually, from the Actions tab | `deepeval test run tests/evals`, with the Anthropic API for the app model and the judge | API calls on every run |
 
 The evaluation job fails when any metric is below its threshold. It adds the report to the job summary and uploads the run file as an artifact, also when the suite fails. A nightly schedule is written in `llm-evals.yml` but commented out: uncomment it once the `ANTHROPIC_API_KEY` repository secret is set.
 
-The evaluation workflow has not been executed on GitHub yet. The baseline was produced with the Anthropic judge; scores from another judge are not comparable with it.
+The evaluation workflow has not been executed on GitHub yet. Scores from a judge other than the baseline's are not comparable with it.
 
 ## Docker
 
@@ -275,31 +275,27 @@ docker build -t deepeval-rag-practice .
 # Default command: the unit tests, which need no model.
 docker run --rm deepeval-rag-practice
 
-# The evals against Ollama running on the host (macOS and Windows).
+# The evals: pass the API key to the container.
 docker run --rm \
-  -e OLLAMA_BASE_URL=http://host.docker.internal:11434 \
+  --env-file .env.local \
   -v "$PWD/results:/app/results" \
   deepeval-rag-practice uv run deepeval test run tests/evals
 ```
 
-Ollama stays on the host on purpose: inside Docker on a Mac it has no GPU. The evals inside the container have not been tried.
+The evals inside the container have not been tried.
 
 ## Configuration
 
-Everything is set with environment variables. Defaults work for a local run.
+Everything is set with environment variables. Only `ANTHROPIC_API_KEY` has no default.
 
 App (`rag_app/config.py`):
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `LLM_PROVIDER` | `ollama` | Who generates answers: `ollama` or `anthropic` |
-| `OLLAMA_MODEL` | `llama3.2:3b` | App model when the provider is Ollama |
-| `OLLAMA_BASE_URL` | `http://localhost:11434` | Ollama server (also used by the Ollama judge) |
-| `OLLAMA_TEMPERATURE` | `0` | Sampling temperature of the app model |
-| `OLLAMA_SEED` | `42` | Random seed of the app model |
-| `ANTHROPIC_MODEL` | `claude-haiku-5-5` | App model when the provider is Anthropic |
-| `ANTHROPIC_MAX_TOKENS` | `512` | Maximum answer length with Anthropic |
-| `ANTHROPIC_API_KEY` | none | Needed only when a provider is `anthropic` |
+| `LLM_PROVIDER` | `anthropic` | Who generates answers (only `anthropic` for now) |
+| `ANTHROPIC_MODEL` | `claude-haiku-5-5` | App model |
+| `ANTHROPIC_MAX_TOKENS` | `512` | Maximum answer length |
+| `ANTHROPIC_API_KEY` | none | Needed by the app and the judge |
 | `RAG_DOCS_DIR` | `knowledge_base/` | Folder with the knowledge base |
 | `SYSTEM_PROMPT_PATH` | `rag_app/prompts/system_prompt.txt` | The system prompt file |
 | `RAG_TOP_K` | `3` | Chunks passed to the LLM |
@@ -308,13 +304,11 @@ Evaluation (`tests/evals/eval_config.py`):
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `JUDGE_PROVIDER` | `ollama` | Who scores answers: `ollama` or `anthropic` |
-| `JUDGE_MODEL` | `qwen2.5:7b` / `claude-sonnet-5-5` | Judge model for the chosen provider |
-| `JUDGE_TEMPERATURE` | `0` | Sampling temperature of the Ollama judge |
+| `JUDGE_PROVIDER` | `anthropic` | Who scores answers (only `anthropic` for now) |
+| `JUDGE_MODEL` | `claude-sonnet-5-5` | Judge model for the chosen provider |
 | `DEEPEVAL_RESULTS_FOLDER` | `results/` | Where each run is saved as a JSON file |
 | `THRESHOLD_<METRIC>` | see `DEFAULT_THRESHOLDS` | Minimum score to pass, for example `THRESHOLD_FAITHFULNESS=0.8` |
 | `STABILITY_RUNS` | `5` | Repeated runs per critical case |
-| `STABILITY_TEMPERATURE` | `0.7` | Temperature of the repeated runs |
 | `MIN_PASS_RATE` | `0.8` | Minimum share of repeated runs that must pass |
 
 Default thresholds: Answer Relevancy, Faithfulness, Contextual Recall and Non Advice 0.7; Correctness and Expected Behavior 0.6; Contextual Relevancy 0.5.

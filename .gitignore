@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.deepeval/
+.env
+.env.local
+# New runs stay local; the two reference runs in results/ are committed.
+results/test_run_*.json
+results/.test_run.lock
+.ruff_cache/
+# Exported by tools/rag_dataset.py, only needed to run deepeval generate.
+tests/evals/contexts.json
+tests/evals/generated.json

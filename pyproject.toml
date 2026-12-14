@@ -1,0 +1,63 @@
+[project]
+name = "deepeval-rag-practice"
+version = "0.1.0"
+description = "Practice project: evaluating a minimal RAG assistant with DeepEval and PyTest"
+requires-python = ">=3.11"
+# What the app itself needs to run.
+dependencies = [
+    "anthropic>=2.20",
+    "ollama>=0.6",
+    "rank-bm25>=0.2.2",
+]
+
+# What only the tests, the evals and the tools need. `uv sync` installs it too.
+[dependency-groups]
+dev = [
+    "deepeval>=4.3",
+    "pytest>=9.0",
+    "ruff>=0.8",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+# A plain `pytest` runs the unit tests only: no model, under a second.
+# The evals run with `deepeval test run tests/evals` (see README).
+testpaths = ["tests/unit"]
+# "." makes rag_app importable, "tests/evals" the eval helpers (metrics,
+# tracing...) and "tools" the report scripts, which the unit tests also check.
+pythonpath = [".", "tests/evals", "tools"]
+# A typo in a marker name is an error, not a silently empty selection.
+addopts = "--strict-markers"
+markers = [
+    "deterministic: plain asserts on real answers, no LLM judge",
+    "quality: content quality scored by the LLM judge (DeepEval metrics)",
+    "security: prompt injection, system prompt leaks and medical advice",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+# The skills folder holds third-party templates with placeholders.
+extend-exclude = [".claude"]
+
+[tool.ruff.lint]
+# pycodestyle, pyflakes, import order, bugbear and pyupgrade.
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.isort]
+# The eval helpers are imported by bare name (pythonpath above).
+known-first-party = [
+    "rag_app",
+    "checks",
+    "eval_config",
+    "goldens",
+    "judge",
+    "metrics",
+    "tracing",
+    "compare_baseline",
+    "show_results",
+    "validate_judge",
+    "rag_dataset",
+]

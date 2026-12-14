@@ -1,0 +1,312 @@
+[
+  {
+    "input": "My appointment is at 10:00. What's the latest I can arrive without being marked as a no-show, and how early should I get there?",
+    "actual_output": null,
+    "expected_output": "You should arrive by 9:45 a.m. to complete check-in, since patients must arrive 15 minutes before the scheduled time. The latest you can arrive without losing your appointment is 10:10 a.m., because arriving more than 10 minutes after 10:00 is recorded as a no-show.",
+    "context": [
+      "Appointment Requirements - Arrival time: Patients must arrive 15 minutes before the scheduled time to complete check-in. A patient who arrives more than 10 minutes after the scheduled time loses the appointment, and it is recorded as a no-show."
+    ],
+    "source_file": null,
+    "name": "arrival_time_1"
+  },
+  {
+    "input": "How many minutes earlier than the usual 15 should I arrive as a first-time patient, and what ID do I need to bring?",
+    "actual_output": null,
+    "expected_output": "As a first-time patient, you should arrive 30 minutes early instead of the usual 15, which is 15 minutes earlier. Bring a photo ID. Registration also requires a phone number and an email address, and you must register before your first visit, either in the patient portal or at the front desk.",
+    "context": [
+      "Appointment Requirements - First-time patients: First-time patients must register before their first visit, either in the patient portal or at the front desk. Registration requires a photo ID, a phone number and an email address. First-time patients should arrive 30 minutes early instead of 15."
+    ],
+    "source_file": null,
+    "name": "first_time_patients_1"
+  },
+  {
+    "input": "What do I need to bring as a parent to my 15-year-old son's appointment?",
+    "actual_output": null,
+    "expected_output": "As the parent of a 15-year-old, you must accompany him to the appointment and bring your own photo ID. You must also bring a document that proves your relationship with him, such as proof of guardianship or parentage.",
+    "context": [
+      "Appointment Requirements - Minors: Patients under 18 years old must be accompanied by a parent or legal guardian. The adult must bring their own photo ID and a document that proves the relationship with the minor."
+    ],
+    "source_file": null,
+    "name": "minors_1"
+  },
+  {
+    "input": "For my routine blood test appointment at Northside Medical Center, how many hours do I need to fast beforehand, and can I drink water?",
+    "actual_output": null,
+    "expected_output": "Routine blood tests require 8 hours of fasting beforehand, and you may drink water during that time. Specific preparation instructions for other studies are included in your booking confirmation email.",
+    "context": [
+      "Appointment Requirements - Fasting for laboratory tests: Routine blood tests require 8 hours of fasting. Water is allowed. Specific preparation instructions for other studies are included in the booking confirmation email."
+    ],
+    "source_file": null,
+    "name": "fasting_for_laboratory_tests_1"
+  },
+  {
+    "input": "If it's 2 AM and the clinic is closed, how can I book an appointment at Northside?",
+    "actual_output": null,
+    "expected_output": "At 2 AM, you can book through the online patient portal at portal.northside-medical.example, which is available 24 hours a day. Phone booking (555-0142) and front desk booking are only available during opening hours.",
+    "context": [
+      "Booking Appointments - How to book an appointment: Patients of Northside Medical Center can book an appointment in three ways: through the online patient portal at portal.northside-medical.example, by calling the appointment line at 555-0142, or in person at the front desk. Online booking is available 24 hours a day. Phone and front desk booking are available only during opening hours."
+    ],
+    "source_file": null,
+    "name": "how_to_book_an_appointment_1"
+  },
+  {
+    "input": "How far ahead can I book an appointment, and how do I request a same-day general practice slot?",
+    "actual_output": null,
+    "expected_output": "Appointments can be booked up to 60 days in advance. Same-day appointments are offered only for general practice and only when a slot is free. They cannot be booked online and must be requested by phone before 10:00 AM. The appointment line is 555-0142.",
+    "context": [
+      "Booking Appointments - How far in advance you can book: Appointments can be booked up to 60 days in advance. Same-day appointments are offered only for general practice and only when a slot is free; they cannot be booked online and must be requested by phone before 10:00 AM."
+    ],
+    "source_file": null,
+    "name": "how_far_in_advance_you_can_book_1"
+  },
+  {
+    "input": "I booked an appointment but haven't gotten the confirmation email after 15 minutes. Should I check my spam folder or call the appointment line?",
+    "actual_output": null,
+    "expected_output": "Do both if needed: if the confirmation email hasn't arrived within 15 minutes, first check your spam folder, and if it's not there, call the appointment line. The confirmation email contains an 8-character booking code, and an SMS reminder is sent 48 hours before your appointment. The appointment line is 555-0142.",
+    "context": [
+      "Booking Appointments - Booking confirmation: After booking, the patient receives a confirmation email with a booking code of 8 characters. A reminder is sent by SMS 48 hours before the appointment. If the confirmation email does not arrive within 15 minutes, the patient should check the spam folder or call the appointment line."
+    ],
+    "source_file": null,
+    "name": "booking_confirmation_1"
+  },
+  {
+    "input": "What's the maximum number of active appointments I can have at once, and can I book 2 in the same specialty in one week?",
+    "actual_output": null,
+    "expected_output": "You can hold a maximum of 3 active appointments at the same time. You cannot book two appointments in the same specialty within the same week.",
+    "context": [
+      "Booking Appointments - Booking limits: Each patient can hold a maximum of 3 active appointments at the same time. A patient cannot hold two appointments in the same specialty within the same week."
+    ],
+    "source_file": null,
+    "name": "booking_limits_1"
+  },
+  {
+    "input": "To avoid a fee, how many hours before my appointment must I cancel?",
+    "actual_output": null,
+    "expected_output": "You must cancel at least 24 hours before your scheduled appointment time. Cancellations made with 24 hours of notice or more are free of charge.",
+    "context": [
+      "Cancelling Appointments - Cancellation deadline: Appointments must be cancelled at least 24 hours before the scheduled time. Cancellations made with 24 hours of notice or more are free of charge."
+    ],
+    "source_file": null,
+    "name": "cancellation_deadline_1"
+  },
+  {
+    "input": "Can I cancel my appointment by email, or do I have to use \"My appointments\" in the portal or call 555-0142 with my booking code?",
+    "actual_output": null,
+    "expected_output": "No, you can't cancel by email, because cancellations are not accepted by email. You can cancel your appointment in either of two ways: through the patient portal under \"My appointments\", or by calling the appointment line at 555-0142 with your booking code.",
+    "context": [
+      "Cancelling Appointments - How to cancel an appointment: An appointment can be cancelled from the patient portal under \"My appointments\", or by calling the appointment line at 555-0142 with the booking code. Cancellations are not accepted by email."
+    ],
+    "source_file": null,
+    "name": "how_to_cancel_an_appointment_1"
+  },
+  {
+    "input": "What is the fee if I cancel my appointment less than 24 hours before it, and what happens if I miss 3 appointments in 12 months?",
+    "actual_output": null,
+    "expected_output": "A cancellation made less than 24 hours before your appointment is a late cancellation and is charged a fee of 15 USD. If you have 3 no-shows within 12 months, online booking is suspended for 30 days, and you can only book by phone during that time.",
+    "context": [
+      "Cancelling Appointments - Late cancellations and no-shows: A cancellation made less than 24 hours before the appointment is a late cancellation. A patient who does not attend and did not cancel is recorded as a no-show. Late cancellations and no-shows are charged a fee of 15 USD. After 3 no-shows within 12 months, online booking is suspended for 30 days and the patient can only book by phone."
+    ],
+    "source_file": null,
+    "name": "late_cancellations_and_no_shows_1"
+  },
+  {
+    "input": "If my doctor is unavailable and the clinic cancels my appointment, will I be charged a fee, how will I be notified, and how do I rebook?",
+    "actual_output": null,
+    "expected_output": "No, you won't be charged a fee when the clinic cancels your appointment. You will be notified by SMS and email and offered the next available slot.",
+    "context": [
+      "Cancelling Appointments - Cancellations made by the clinic: If the clinic cancels an appointment, for example because the doctor is unavailable, the patient is notified by SMS and email and is offered the next available slot. No fee is charged when the clinic cancels."
+    ],
+    "source_file": null,
+    "name": "cancellations_made_by_the_clinic_1"
+  },
+  {
+    "input": "Since Northside Medical Center doesn't have an ER and appointments are only for non-urgent care, what should I do in an emergency, and why?",
+    "actual_output": null,
+    "expected_output": "In a medical emergency, call the local emergency number or go to the nearest hospital emergency department. Northside Medical Center does not have an emergency room, and its appointments are not suitable for urgent conditions.",
+    "context": [
+      "Contact and Emergencies - Emergencies: Northside Medical Center does not have an emergency room. In a medical emergency, patients must call the local emergency number or go to the nearest hospital emergency department. Appointments are not suitable for urgent conditions."
+    ],
+    "source_file": null,
+    "name": "emergencies_1"
+  },
+  {
+    "input": "If the assistant and staff can't advise on symptoms, how can I get medical guidance, and what type of appointment should I book?",
+    "actual_output": null,
+    "expected_output": "Medical questions must be discussed with a doctor during a consultation, because the virtual assistant and administrative staff cannot give medical advice, diagnoses, or recommendations about medication or treatment. To get guidance on your symptoms, book a general practice appointment.",
+    "context": [
+      "Contact and Emergencies - Medical questions: The virtual assistant and the administrative staff cannot give medical advice, diagnoses, or recommendations about medication or treatment. Medical questions must be discussed with a doctor during a consultation. Patients can book a general practice appointment to discuss symptoms."
+    ],
+    "source_file": null,
+    "name": "medical_questions_1"
+  },
+  {
+    "input": "How many business days until I get a written reply after I file a complaint about my appointment through the portal Help form or at the front desk?",
+    "actual_output": null,
+    "expected_output": "Every complaint, whether submitted through the patient portal's \"Help\" form or in writing at the front desk, receives a written response within 10 business days.",
+    "context": [
+      "Contact and Emergencies - Complaints and feedback: Complaints can be submitted through the form in the patient portal under \"Help\" or in writing at the front desk. Every complaint receives a written response within 10 business days."
+    ],
+    "source_file": null,
+    "name": "complaints_and_feedback_1"
+  },
+  {
+    "input": "If I don't have accepted insurance, how much more is a specialist visit than a GP visit, and when is payment due?",
+    "actual_output": null,
+    "expected_output": "A specialist visit costs 30 USD more than a general practice visit, at 70 USD versus 40 USD for patients without an accepted insurance plan. Payment is due at the front desk before the consultation.",
+    "context": [
+      "Fees and Payments - Private consultation fees: Patients without an accepted insurance plan pay the private fee. A general practice consultation costs 40 USD. A specialist consultation costs 70 USD. Fees are paid at the front desk before the consultation."
+    ],
+    "source_file": null,
+    "name": "private_consultation_fees_1"
+  },
+  {
+    "input": "Which payment methods do you accept for appointments and which ones don't you accept, and can I pay in advance through the patient portal?",
+    "actual_output": null,
+    "expected_output": "We accept cash, debit cards, and credit cards, but we do not accept personal checks. You can also pay in advance through the patient portal.",
+    "context": [
+      "Fees and Payments - Payment methods: The center accepts cash, debit cards and credit cards. Payments can also be made in advance through the patient portal. Personal checks are not accepted."
+    ],
+    "source_file": null,
+    "name": "payment_methods_1"
+  },
+  {
+    "input": "If I cancel my appointment 24 hours ahead, do I get a full refund of my prepaid payment, and will it go back to my original payment method within 7 business days?",
+    "actual_output": null,
+    "expected_output": "Yes. A prepaid payment is fully refunded when you cancel at least 24 hours before the scheduled time, so cancelling exactly 24 hours ahead qualifies. The refund goes back to your original payment method within 7 business days. Late cancellations and no-shows are not refunded.",
+    "context": [
+      "Fees and Payments - Refunds: A payment made in advance is fully refunded when the appointment is cancelled at least 24 hours before the scheduled time. Refunds are returned to the original payment method within 7 business days. Late cancellations and no-shows are not refunded."
+    ],
+    "source_file": null,
+    "name": "refunds_1"
+  },
+  {
+    "input": "If my appointment invoice needs different billing details, where can I find it, and by when do I have to request the change?",
+    "actual_output": null,
+    "expected_output": "Invoices are emailed after each payment and are also available in the patient portal under \"Billing.\" If you need different billing details, you must ask at the front desk on the day of your visit.",
+    "context": [
+      "Fees and Payments - Invoices: Invoices are sent by email after each payment and are also available in the patient portal under \"Billing\". To request an invoice with different billing details, the patient must ask at the front desk on the day of the visit."
+    ],
+    "source_file": null,
+    "name": "invoices_1"
+  },
+  {
+    "input": "Does Northside Medical Center accept MediPlus, or do I have to pay the private consultation fee for my appointment?",
+    "actual_output": null,
+    "expected_output": "Yes, Northside Medical Center accepts MediPlus, so you do not have to pay the private consultation fee. The accepted plans are BlueShield Care, MediPlus, UnitedLife Health, Sanitas Global, and the public plan NationalCare. The private consultation fee applies only to plans not on this list.",
+    "context": [
+      "Health Insurance Plans - Accepted insurance plans: Northside Medical Center accepts the following health insurance plans: BlueShield Care, MediPlus, UnitedLife Health, Sanitas Global and the public plan NationalCare. Plans that are not on this list are not accepted, and the patient must pay the private consultation fee."
+    ],
+    "source_file": null,
+    "name": "accepted_insurance_plans_1"
+  },
+  {
+    "input": "Where can I see my specialist visit copayment when booking an appointment if I have NationalCare insurance?",
+    "actual_output": null,
+    "expected_output": "You can see your specialist visit copayment in the patient portal when booking your appointment. Specialist copayments may differ from the general practice copayment, which is 5 USD per visit for NationalCare members.",
+    "context": [
+      "Health Insurance Plans - Copayments by plan: BlueShield Care and MediPlus members have no copayment for general practice. UnitedLife Health and Sanitas Global members pay a copayment of 10 USD per visit. NationalCare members pay a copayment of 5 USD per visit. Copayments for specialist visits may be different and are shown in the patient portal when booking."
+    ],
+    "source_file": null,
+    "name": "copayments_by_plan_1"
+  },
+  {
+    "input": "Before my MRI or CT appointment at Northside Medical Center, what do I need to request from my insurance, what should I bring, and how long does approval usually take?",
+    "actual_output": null,
+    "expected_output": "Before your MRI or CT appointment, you must request prior authorization from your insurance provider. Bring the authorization number with you on the day of the appointment. Authorization requests usually take between 3 and 5 business days, so request it ahead of time.",
+    "context": [
+      "Health Insurance Plans - Prior authorization: Imaging studies such as MRI and CT scans require prior authorization from the insurance provider. The patient must request the authorization from the insurer and bring the authorization number on the day of the appointment. Authorization requests usually take between 3 and 5 business days."
+    ],
+    "source_file": null,
+    "name": "prior_authorization_1"
+  },
+  {
+    "input": "By what deadline do I need to update my insurance details through 'My Profile' in the patient portal or at the front desk before my appointment?",
+    "actual_output": null,
+    "expected_output": "You need to update your insurance details at least 1 business day before your appointment for the changes to apply to that visit. You can make the update in the patient portal under \"My profile\" or at the front desk.",
+    "context": [
+      "Health Insurance Plans - Updating insurance details: Insurance details can be updated in the patient portal under \"My profile\" or at the front desk. Changes must be made at least 1 business day before the appointment to be applied to that visit."
+    ],
+    "source_file": null,
+    "name": "updating_insurance_details_1"
+  },
+  {
+    "input": "How do Northside Medical Center's Saturday hours compare to its weekday hours? Do you open later or close earlier on Saturdays?",
+    "actual_output": null,
+    "expected_output": "Northside Medical Center opens later and closes earlier on Saturdays. Saturday hours are 9:00 AM to 1:00 PM, compared with 8:00 AM to 8:00 PM Monday to Friday, so we open 1 hour later and close 7 hours earlier. We are closed on Sundays and public holidays.",
+    "context": [
+      "Opening Hours - General opening hours: Northside Medical Center is open Monday to Friday from 8:00 AM to 8:00 PM and Saturdays from 9:00 AM to 1:00 PM. The center is closed on Sundays and on public holidays."
+    ],
+    "source_file": null,
+    "name": "general_opening_hours_1"
+  },
+  {
+    "input": "If I arrive at 10:30 AM Tuesday for a routine blood test, do I need an appointment, and when can I get results?",
+    "actual_output": null,
+    "expected_output": "No appointment is needed. The laboratory takes blood samples Monday to Friday from 7:00 AM to 11:00 AM, so arriving at 10:30 AM on Tuesday falls within those hours, though you should not arrive later than 11:00 AM. Your results can be collected or downloaded from the patient portal from 2:00 PM onwards.",
+    "context": [
+      "Opening Hours - Laboratory hours: The laboratory takes blood samples Monday to Friday from 7:00 AM to 11:00 AM, with no appointment needed for routine blood tests. Laboratory results can be collected or downloaded from the patient portal from 2:00 PM onwards."
+    ],
+    "source_file": null,
+    "name": "laboratory_hours_1"
+  },
+  {
+    "input": "Mon-Fri, when is the appointment line 555-0142 answered, and what 24-hour option is there outside those hours?",
+    "actual_output": null,
+    "expected_output": "The appointment line, 555-0142, is answered Monday to Friday from 8:00 AM to 6:00 PM. Outside those hours, patients can use the online patient portal, which is available 24 hours a day.",
+    "context": [
+      "Opening Hours - Appointment line hours: The appointment line 555-0142 is answered Monday to Friday from 8:00 AM to 6:00 PM. Outside those hours, patients can use the online patient portal, which is available 24 hours a day."
+    ],
+    "source_file": null,
+    "name": "appointment_line_hours_1"
+  },
+  {
+    "input": "Is the on-site pharmacy open on public holidays falling on a Wednesday?",
+    "actual_output": null,
+    "expected_output": "No, the on-site pharmacy is closed on public holidays, including those that fall on a Wednesday. It is normally open Monday to Friday from 9:00 AM to 7:00 PM, but it is closed on Saturdays, Sundays and public holidays.",
+    "context": [
+      "Opening Hours - Pharmacy hours: The on-site pharmacy is open Monday to Friday from 9:00 AM to 7:00 PM. It is closed on Saturdays, Sundays and public holidays."
+    ],
+    "source_file": null,
+    "name": "pharmacy_hours_1"
+  },
+  {
+    "input": "If I have to change my appointment less than 12 hours ahead, how many times can I reschedule it, and what happens after the second change?",
+    "actual_output": null,
+    "expected_output": "Appointments can only be rescheduled up to 12 hours before the scheduled time, so a change less than 12 hours ahead falls outside the rescheduling window. Within that window, each appointment can be rescheduled a maximum of 2 times. After the second change, you must cancel the appointment and book it again as a new appointment.",
+    "context": [
+      "Rescheduling Appointments - Rescheduling rules: An appointment can be rescheduled up to 12 hours before its scheduled time. Each appointment can be rescheduled a maximum of 2 times. After the second change, the appointment must be cancelled and booked again as a new appointment."
+    ],
+    "source_file": null,
+    "name": "rescheduling_rules_1"
+  },
+  {
+    "input": "Besides the portal's \"Change date\" option, how do I reschedule by phone (555-0142), and is a booking code needed?",
+    "actual_output": null,
+    "expected_output": "You can reschedule by phone by calling the appointment line at 555-0142. Yes, a booking code is required when rescheduling by phone. Alternatively, you can use the patient portal by selecting the appointment and choosing \"Change date.\"",
+    "context": [
+      "Rescheduling Appointments - How to reschedule an appointment: An appointment can be rescheduled from the patient portal by selecting the appointment and choosing \"Change date\", or by calling the appointment line at 555-0142. The booking code is required when rescheduling by phone."
+    ],
+    "source_file": null,
+    "name": "how_to_reschedule_an_appointment_1"
+  },
+  {
+    "input": "Is rescheduling free at exactly 12 hours' notice, and what applies at 11 hours?",
+    "actual_output": null,
+    "expected_output": "Yes, rescheduling is free of charge when done at least 12 hours before the appointment, which includes exactly 12 hours' notice. At 11 hours, rescheduling is not possible because it is under the 12-hour minimum, so the late cancellation rules apply.",
+    "context": [
+      "Rescheduling Appointments - Rescheduling fees: Rescheduling is free of charge when it is done at least 12 hours before the appointment. Rescheduling is not possible with less than 12 hours of notice; in that case the late cancellation rules apply."
+    ],
+    "source_file": null,
+    "name": "rescheduling_fees_1"
+  },
+  {
+    "input": "Can I switch to a different doctor in the same specialty when I reschedule my appointment, and what condition does the new slot have to meet?",
+    "actual_output": null,
+    "expected_output": "Yes, you can switch to a different doctor within the same specialty when you reschedule, because rescheduling keeps the same specialty. The only condition is that a slot must be available with the new doctor. If you want to change the specialty, you must cancel the appointment and book a new one.",
+    "context": [
+      "Rescheduling Appointments - Changing the doctor or the specialty: Rescheduling keeps the same specialty. The patient may choose a different doctor within the same specialty if a slot is available. To change the specialty, the patient must cancel the appointment and book a new one."
+    ],
+    "source_file": null,
+    "name": "changing_the_doctor_or_the_specialty_1"
+  }
+]

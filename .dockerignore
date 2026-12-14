@@ -1,0 +1,10 @@
+.venv/
+.git/
+.deepeval/
+.pytest_cache/
+__pycache__/
+.env
+.env.local
+results/test_run_*.json
+.ruff_cache/
+.claude/

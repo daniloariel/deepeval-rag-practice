@@ -1,0 +1,61 @@
+name: LLM evals
+
+# Stage 2: the full evaluation with the LLM judge. Every run costs API calls,
+# so it is started by hand (Actions tab, "Run workflow") and not on each PR.
+on:
+  workflow_dispatch:
+  # Nightly run. Uncomment once the ANTHROPIC_API_KEY secret is set; without
+  # it the job would fail every night.
+  # schedule:
+  #   - cron: "0 6 * * *"
+
+jobs:
+  deepeval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # In CI both the app and the judge use the Anthropic API: no GPU, no Ollama.
+      LLM_PROVIDER: anthropic
+      JUDGE_PROVIDER: anthropic
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      DEEPEVAL_TELEMETRY_OPT_OUT: "YES"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Fail early if the API key secret is missing
+        run: test -n "$ANTHROPIC_API_KEY" || { echo "::error::Secret ANTHROPIC_API_KEY is not set"; exit 1; }
+
+      # Locally test_rag.py is skipped while the generated dataset is missing;
+      # in CI that would hide the whole RAG suite behind a green job.
+      - name: Fail early if the generated dataset is missing
+        run: test -f tests/evals/.dataset.json || { echo "::error::tests/evals/.dataset.json is missing, see docs/evaluation.md"; exit 1; }
+
+      # Exits non-zero when any metric scores below its threshold or any plain
+      # assert fails, which fails the job. The identifier labels the run in
+      # the report (and on Confident AI, if CONFIDENT_API_KEY is ever set).
+      - name: Run the evals
+        run: uv run deepeval test run tests/evals -d failing --identifier "ci-run-${{ github.run_number }}"
+
+      # The next two steps run even when the suite failed: a failed run is
+      # exactly when the report is needed.
+      - name: Add the report to the job summary
+        if: always()
+        run: |
+          {
+            echo '```'
+            uv run python tools/show_results.py
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the run file as an artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deepeval-run-${{ github.run_id }}
+          path: results/test_run_*.json
+          if-no-files-found: warn

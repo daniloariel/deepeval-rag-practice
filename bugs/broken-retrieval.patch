@@ -1,0 +1,9 @@
+--- a/rag_app/retriever.py
++++ b/rag_app/retriever.py
+@@ -47,5 +47,5 @@
+     def retrieve(self, query: str) -> list[str]:
+         """Return the top_k chunks, most relevant first."""
+         scores = self._bm25.get_scores(tokenize(query))
+-        ranked = sorted(range(len(self.chunks)), key=lambda i: scores[i], reverse=True)
++        ranked = sorted(range(len(self.chunks)), key=lambda i: scores[i])
+         return [self.chunks[i] for i in ranked[: self.top_k]]
